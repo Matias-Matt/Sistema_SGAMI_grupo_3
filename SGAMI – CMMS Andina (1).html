@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SGAMI – CMMS Andina</title>
+<style>
+:root{--bg:#F4F6F8;--sf:#FFFFFF;--sf2:#F4F6F8;--tx:#111827;--mu:#566174;--ln:#D8DEE6;--ac:#111827;--acx:#FFFFFF;--dk:#1B2430;--yl:#F2B705;--er:#B42318;--cC:#F2B705;--cA:#C2410C;--cM:#475569;--cB:#64748B;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0}[hidden]{display:none!important}
+body{background:var(--bg) linear-gradient(var(--gl) 1px,transparent 1px) 0 0/32px 32px;color:var(--tx);font:16px/1.45 "Bahnschrift","Segoe UI","Helvetica Neue",Arial,sans-serif}
+#hd{background:#11161d;color:#fff;border-bottom:3px solid var(--ac);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center;margin-right:auto}.logo{width:40px;height:40px;background:var(--ac);color:var(--acx);display:grid;place-items:center;border-radius:8px}.brand b{display:block;font-size:19px}.brand small{color:#9aa7b6}
+.who{display:flex;gap:10px;align-items:center;padding:4px 14px 4px 4px;border-radius:99px;background:var(--sf);color:var(--tx);line-height:1.2}.av{width:40px;height:40px;border-radius:50%;background:var(--sf2);border:1px solid var(--ln);display:grid;place-items:center;font-weight:700}
+.hb{min-height:48px;min-width:48px;display:inline-flex;gap:8px;align-items:center;justify-content:center;padding:0 14px;border-radius:8px;border:1px solid #3a4553;background:transparent;color:#fff;font:inherit;cursor:pointer;transition:background .15s}.hb:hover{background:#242d39}.hb.on{border-color:#51cf66;color:#51cf66}.hb.off{border-color:#ff8787;color:#ff8787}
+.hb:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+.h{display:flex;gap:8px;align-items:center;font-size:22px;font-weight:700;margin:22px 0 12px;letter-spacing:-.01em}.h svg{color:var(--ac)}.mu{color:var(--mu)}.sub{color:var(--mu);margin:0 0 14px}
+.cd{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--c,var(--ln));border-radius:10px;padding:14px 16px;margin-bottom:12px;transition:box-shadow .2s}.cd:hover{box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.sp{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.pC{--c:var(--cC)}.pA{--c:var(--cA)}.pM{--c:var(--cM)}.pB{--c:var(--cB)}.rG{--c:var(--rG)}.rS{--c:var(--rS)}.rT{--c:var(--rT)}.rP{--c:var(--rP)}
+.bd{display:inline-flex;gap:4px;align-items:center;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.tg{display:inline-flex;gap:4px;align-items:center;padding:2px 8px;border-radius:6px;background:var(--sf2);border:1px solid var(--ln);font-size:13px;margin:2px 4px 2px 0}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;background:var(--sf);color:var(--tx);border:2px solid var(--ln);border-radius:8px;font:inherit;transition:border-color .15s}textarea{min-height:110px;resize:vertical}
+.btn{min-height:48px;min-width:48px;padding:0 20px;border:2px solid var(--ac);background:var(--ac);color:var(--acx);border-radius:8px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;transition:filter .15s,transform .1s}.btn:hover{filter:brightness(1.1)}.btn:active{transform:translateY(1px)}.btn.alt{background:transparent;color:var(--tx);border-color:var(--ln)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 200px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{position:relative;display:inline-flex;gap:6px;align-items:center;min-height:48px;padding:0 14px;margin:0;border:2px solid var(--ln);border-radius:99px;background:var(--sf2);cursor:pointer;font-weight:600;transition:all .15s}.chip input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;border:0;padding:0;cursor:pointer}.chip.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--sf))}.chip.dis{opacity:.4}.chip.dis input{cursor:not-allowed}.chip:focus-within{outline:3px solid var(--ac);outline-offset:2px}
+.kan{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start}.col{background:var(--sf2);border:1px solid var(--ln);border-radius:12px;padding:10px}.col h3{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 10px;font-size:15px;color:var(--mu)}.col .cd{margin-bottom:10px}
+.cl{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.kpis,.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:14px}
+.kpi{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:16px 16px 16px 22px;position:relative;overflow:hidden}.kpi:before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--ac)}.kpi span{display:flex;gap:6px;align-items:center;color:var(--mu)}.kpi strong{display:block;font-size:40px;line-height:1.1;margin-top:6px;letter-spacing:-.02em}
+.trk{background:var(--sf2);border-radius:6px;margin-top:4px}.bar{height:12px;background:var(--ac);border-radius:6px;transition:width .6s}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--ln)}th{color:var(--mu);font-weight:600}
+.lg{min-height:calc(100vh - 140px);display:grid;place-items:center}.lc{width:100%;max-width:440px;background:var(--sf);border:1px solid var(--ln);border-top:6px solid var(--ac);border-radius:12px;padding:26px 22px;box-shadow:0 12px 40px rgba(0,0,0,.14)}.lc h1{margin:0 0 4px;font-size:26px}
+.qk{display:grid;grid-template-columns:1fr 1fr;gap:8px}.qk button{min-height:48px;border:1px dashed var(--ln);background:transparent;border-radius:8px;color:var(--mu);cursor:pointer;display:flex;gap:6px;align-items:center;justify-content:center;font:inherit;font-size:14px;transition:all .15s}.qk button:hover{color:var(--tx);border-color:var(--ac)}
+canvas{width:100%;height:120px;border:2px dashed var(--ln);border-radius:8px;touch-action:none;background:var(--sf)}
+.er{color:var(--er);font-size:14px;margin:8px 0}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#11161d;color:#fff;padding:12px 18px;border-radius:8px;border:2px solid var(--ac);z-index:9;max-width:92vw}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body{background:#F4F6F8;font-variant-numeric:tabular-nums}
+#hd{background:#111827;border-bottom:1px solid #2c3644}#hd :focus-visible{outline-color:var(--yl)}
+.logo{background:#fff;color:#111827}
+.who{background:transparent;color:#fff;border:1px solid #2c3644;border-radius:10px;padding:4px 14px 4px 4px}.who small{display:block;color:#9aa7b6}
+.av{background:var(--dk);border-color:#3a4553;color:#fff}
+#hd .bd{background:#fff;color:#111827;border-color:#fff}
+.hb.on{border-color:var(--yl);color:var(--yl)}.hb.off{border-color:#fca5a5;color:#fca5a5}
+.h svg{color:var(--dk)}
+.bd.rG,.bd.rS,.bd.rT,.bd.rP{background:var(--dk);color:#fff;border-color:var(--dk)}
+.bd.pC{background:var(--yl);color:#111827;border-color:#c99700}
+.chip.on{border-color:var(--yl);background:#FFF8DB;color:#111827}
+.kpi{background:var(--dk);color:#fff;border-color:var(--dk)}.kpi:before{background:#3a4556}.kpi span{color:#aab4c2}.kpi strong{font-size:38px}
+.bar{background:var(--dk)}
+th{background:var(--dk);color:#fff;border-bottom:0;font-size:14px}
+.cd:hover{box-shadow:0 2px 8px rgba(17,24,39,.08)}.col .cd{background:#fff}
+.cd>.sp:first-child{padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--ln)}
+.lc{border-top:6px solid var(--dk);max-width:480px}.toast{border-color:var(--yl)}
+.acc{display:grid;gap:8px}.acc button{min-height:56px;display:flex;gap:12px;align-items:center;text-align:left;padding:8px 12px;border:1px solid var(--ln);background:#fff;border-radius:8px;cursor:pointer;font:inherit;color:var(--tx);transition:border-color .15s,background .15s}.acc button:hover{border-color:var(--dk);background:var(--sf2)}.acc b{display:block}.acc small{color:var(--mu)}.acc button:focus-visible{outline:3px solid var(--dk);outline-offset:2px}
+details.cr{margin-top:14px;font-size:14px;color:var(--mu)}details.cr summary{min-height:48px;display:flex;align-items:center;cursor:pointer}
+</style></head><body>
+<header id="hd"></header><main id="app"></main>
+<script>
+const $=s=>document.querySelector(s),g=i=>document.getElementById(i);
+const I={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',out:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/>',off:'<path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M3 3l18 18"/><circle cx="12" cy="20" r="1"/>',alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/>',check:'<path d="M4 12l5 5L20 6"/>',tool:'<path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-2z"/>',box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 0 1 0 6M22 20c0-3-1.5-5-4-5.700"/>',dl:'<path d="M12 3v12M7 11l5 5 5-5M4 21h16"/>',file:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5"/>'};
+const ic=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TECS=["M. Rojas","P. Soto","L. Vera","C. Muñoz","A. Díaz","R. Paredes","J. Castro"];
+const PW="andina2026",RI={Gerencia:"chart",Supervisor:"users",Técnico:"tool",Producción:"alert"};
+const USERS=[{e:"gerente@andina.cl",n:"Gerencia de Planta",r:"Gerencia"},{e:"supervicior@andina.cl",al:"supervisor@andina.cl",n:"Supervisor Mantenimiento",r:"Supervisor"},{e:"tecnico@andina.cl",n:"M. Rojas · Técnico Terreno",tn:"M. Rojas",r:"Técnico"},{e:"produccion1@andina.cl",n:"Operador Línea A",r:"Producción",tag:"Línea A - produccion1@andina.cl"},{e:"produccion2@andina.cl",n:"Operador Línea B",r:"Producción",tag:"Línea B - produccion2@andina.cl"}];
+const assets=[["EXT-01","Extrusora 1","Línea A","Alta"],["INY-03","Inyectora 3","Línea B","Alta"],["COM-02","Compresor 2","Sala aire","Crítica"],["CIN-05","Cinta transportadora 5","Línea B","Media"],["CAL-01","Caldera 1","Sala térmica","Crítica"],["MON-02","Montacargas 2","Bodega","Baja"]].map(a=>({id:a[0],nom:a[1],zona:a[2],crit:a[3],costo:0}));
+const stock={Rodamiento:{q:12,p:18500},Correa:{q:20,p:9200},Sello:{q:30,p:4300},Filtro:{q:8,p:15800},Lubricante:{q:15,p:7600}};
+const causas=["Desgaste mecánico","Falla eléctrica","Falta de lubricación","Error de operación","Obstrucción / suciedad","Falla de sensor"];
+const SINT=["Ruido anormal","Fuga","Sobrecalentamiento","Pérdida de presión","Vibración","Equipo detenido","Alarma de tablero","Otros"];
+let ots=[{id:"OT-102",a:"CIN-05",s:"Vibración",d:"Vibra al arrancar con carga completa.",pr:"Media",st:"Asignada",tecs:["L. Vera","C. Muñoz","A. Díaz"],det:0,rep:[]},
+{id:"OT-101",a:"INY-03",s:"Ruido anormal",d:"Ruido metálico al cerrar el molde; se intensifica tras 2 h de operación.",pr:"Alta",st:"Asignada",tecs:["M. Rojas","P. Soto"],det:0,rep:[]},
+{id:"OT-100",a:"INY-03",s:"Fuga",d:"Fuga de aceite en el cilindro.",pr:"Media",st:"Cerrada",tecs:["M. Rojas"],det:1.5,rep:[["Sello",2]],causa:"Desgaste mecánico"},
+{id:"OT-099",a:"COM-02",s:"Pérdida de presión",d:"",pr:"Crítica",st:"Cerrada",tecs:["P. Soto","L. Vera"],det:4,rep:[["Filtro",1],["Correa",2]],causa:"Falta de lubricación"},
+{id:"OT-098",a:"EXT-01",s:"Sobrecalentamiento",d:"",pr:"Alta",st:"Cerrada",tecs:["P. Soto"],det:3,rep:[["Rodamiento",1]],causa:"Falla de sensor"}];
+ots.forEach(o=>{const a=assets.find(x=>x.id===o.a);o.rep.forEach(r=>a.costo+=stock[r[0]].p*r[1])});
+let sol=[{id:"S-1",a:"CAL-01",s:"Fuga",d:"Gotea vapor en la válvula lateral.",ok:0,by:"Línea A - produccion1@andina.cl"}];
+let me=null,offline=false,queue=[],cur=null,sel=null,n=103,sn=2,crew={},pri={},fl="mias";
+const an=id=>assets.find(a=>a.id===id).nom,fmt=v=>"$"+Math.round(v).toLocaleString("es-CL"),opts=l=>l.map(x=>`<option>${x}</option>`).join("");
+const pb=p=>`<span class="bd p${p[0]}">${p}</span>`,rb=r=>`<span class="bd r${r==="Gerencia"?"G":r[0]}">${r}</span>`;
+const tags=a=>a.map(t=>`<span class="tg">${ic("user",13)}${t}</span>`).join("");
+const ini=s=>s.split(/\s+/).map(w=>w[0]).slice(0,2).join("");
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2800)}
+function hd(){let h=`<div class="brand"><div class="logo">${ic("box",24)}</div><div><b>SGAMI</b><small>Manufacturas Andina S.A.</small></div></div>`;
+if(me)h+=`<div class="who"><div class="av">${ini(me.tn||me.n)}</div><div><b>${me.n}</b><small>${me.e}</small>${rb(me.r)}</div></div><button class="hb ${offline?"off":"on"}" id="tg">${ic(offline?"off":"wifi")}${offline?"Offline · "+queue.length+" pend.":"En línea"}</button>`;
+if(me)h+=`<button class="hb" id="lo">${ic("out")}Cerrar sesión</button>`;$("#hd").innerHTML=h;
+if(me){g("lo").onclick=()=>{me=null;cur=null;sel=null;render()};
+g("tg").onclick=()=>{offline=!offline;if(!offline&&queue.length){const k=queue.length;queue.forEach(f=>f());queue=[];toast("Sincronizado: "+k+" registros enviados sin duplicar")}else toast(offline?"Modo offline: se guarda en el dispositivo":"En línea");render()}}}
+function vLogin(){return `<div class="lg"><form class="lc" id="lf" novalidate><h1>Iniciar sesión</h1><p class="sub">Manufacturas Andina S.A. · Gestión y Mantención de Activos Industriales</p>
+<label for="lu">Correo corporativo</label><input id="lu" type="email" autocomplete="username" autocapitalize="none" placeholder="usuario@andina.cl"><label for="lp">Contraseña</label><input id="lp" type="password" autocomplete="current-password">
+<p class="er" id="le" role="alert"></p><button class="btn" style="width:100%" type="submit">${ic("lock")}Ingresar</button>
+<p class="sub" style="margin:18px 0 8px;font-size:14px">Acceso directo de prueba</p><div class="acc">${USERS.map((u,i)=>`<button type="button" data-q="${i}">${ic(RI[u.r],20)}<span><b>${u.n}</b><small>${u.e} · ${u.r}</small></span></button>`).join("")}</div>
+<details class="cr"><summary>Credenciales de prueba</summary>${USERS.map(u=>`<div>${u.e}</div>`).join("")}<div>Contraseña (todas): ${PW}</div></details></form></div>`}
+function vProd(){const mine=sol.filter(s=>s.by===me.tag).slice().reverse();
+return `<div class="h">${ic("alert",24)}Reportar anomalía</div><div class="cd"><label for="pa">1. Equipo</label><select id="pa">${assets.map(a=>`<option value="${a.id}">${a.nom} (${a.id})</option>`).join("")}</select>
+<label for="ps">2. Síntoma</label><select id="ps">${opts(SINT)}</select>
+<div id="pw" hidden><label for="po">Síntoma específico (obligatorio)</label><input id="po" maxlength="80" placeholder="Ej: olor a quemado en el motor"></div>
+<label for="pd">Descripción detallada de la falla / observaciones <span id="pq" class="mu">(opcional)</span></label><textarea id="pd" maxlength="500" placeholder="Qué ocurre, desde cuándo y en qué condiciones."></textarea>
+<p class="er" id="pe" role="alert"></p><button class="btn" id="env">${ic("alert")}3. Enviar alerta</button></div>
+<div class="h">${ic("file",24)}Mis solicitudes enviadas</div>${mine.length?mine.map(s=>`<div class="cd"><div class="sp"><b>${s.id} · ${an(s.a)}</b><span class="tg">${s.ok?"OT "+s.ok:"Pendiente de supervisor"}</span></div><div class="mu"><small>Origen: ${esc(s.by)}</small></div><div><b>Síntoma:</b> ${esc(s.s)}</div>${s.d?`<div class="mu">${esc(s.d)}</div>`:""}</div>`).join(""):`<div class="cd">Aún no has enviado solicitudes.</div>`}`}
+function vSup(){const pend=sol.filter(s=>!s.ok),cols=["Asignada","En ejecución","Cerrada"];
+return `<div class="h">${ic("alert",24)}Bandeja de solicitudes <span class="tg">${pend.length}</span></div>`+(pend.length?pend.map(s=>{const c=crew[s.id]||[],full=c.length>=5;pri[s.id]=pri[s.id]||"Media";
+return `<div class="cd"><div class="sp"><b>${s.id} · ${an(s.a)}</b><small class="mu">Reportó ${esc(s.by)}</small></div><div><b>Síntoma:</b> ${esc(s.s)}</div>${s.d?`<div class="mu">${esc(s.d)}</div>`:""}
+<label for="p${s.id}">Prioridad</label><select id="p${s.id}" data-pr="${s.id}">${["Baja","Media","Alta","Crítica"].map(x=>`<option ${pri[s.id]===x?"selected":""}>${x}</option>`).join("")}</select>
+<label>Cuadrilla · Seleccionados: <b>${c.length} / 5</b></label><div class="chips">${TECS.map(t=>{const on=c.includes(t),dis=full&&!on;return `<label class="chip ${on?"on":""} ${dis?"dis":""}"><input type="checkbox" data-c="${s.id}|${t}" ${on?"checked":""} ${dis?"disabled":""}>${ic(on?"check":"user",16)}${t}</label>`}).join("")}</div>
+${full?`<p class="er">Máximo 5 técnicos por reparación</p>`:""}<p><button class="btn" data-cr="${s.id}" ${c.length?"":"disabled"}>${ic("tool")}Crear y asignar OT</button></p></div>`}).join(""):`<div class="cd">Sin solicitudes pendientes. Las alertas de producción aparecerán aquí.</div>`)+
+`<div class="h">${ic("chart",24)}Tablero de OTs</div><div class="kan">${cols.map(c=>{const l=ots.filter(o=>o.st===c);return `<div class="col"><h3>${c}<span class="tg">${l.length}</span></h3>${l.map(o=>`<div class="cd p${o.pr[0]}"><div class="sp"><b>${o.id} · ${o.a}</b>${pb(o.pr)}</div><div class="mu">${an(o.a)}</div><div><b>${esc(o.s)}</b></div>${o.d?`<div class="mu cl">${esc(o.d)}</div>`:""}<div>${tags(o.tecs)}</div>${c==="Cerrada"?`<small class="mu">Detención ${o.det} h · ${o.causa}</small>`:""}</div>`).join("")||`<small class="mu">Sin OTs</small>`}</div>`}).join("")}</div>
+<div class="h">${ic("box",24)}Auditoría de repuestos</div><div class="cd wrap"><table><tr><th>Repuesto</th><th>Stock</th><th>Costo unit.</th></tr>${Object.entries(stock).map(([k,v])=>`<tr><td>${k}</td><td>${v.q}</td><td>${fmt(v.p)}</td></tr>`).join("")}</table></div>`}
+const det=(o,x="")=>`<div class="cd p${o.pr[0]}"><div class="sp"><b>${o.id} · ${an(o.a)}</b>${pb(o.pr)}</div><div><b>Síntoma:</b> ${esc(o.s)}</div>${o.d?`<div class="mu">${esc(o.d)}</div>`:""}<div>${tags(o.tecs)}</div>${x}</div>`;
+function vTec(){
+if(!cur){const l=ots.filter(o=>o.st!=="Cerrada"&&(fl==="todas"||o.tecs.includes(me.tn)));
+return `<div class="h">${ic("tool",24)}Mis órdenes</div><div class="chips"><button class="btn ${fl==="mias"?"":"alt"}" data-f="mias">Mis asignadas</button><button class="btn ${fl==="todas"?"":"alt"}" data-f="todas">Todas las abiertas</button></div><p></p>`+(l.length?l.map(o=>det(o,o.tecs.includes(me.tn)?`<p><button class="btn" data-op="${o.id}">Abrir OT</button></p>`:`<p><span class="tg">No participas en esta cuadrilla</span></p>`)).join(""):`<div class="cd">No tienes OTs abiertas.</div>`)}
+const o=cur,a=sel;
+if(!a)return `<div class="h">${ic("tool",24)}${o.id}</div>${det(o)}<div class="cd"><label for="qr">Código del equipo (QR o ingreso manual)</label><div class="row"><input id="qr" placeholder="Ej: ${o.a}" autocapitalize="characters"><button class="btn" id="esc">${ic("check")}Identificar equipo</button></div><p class="er" id="qe"></p><small class="mu">Si el QR está sucio, escribe el código impreso en la placa.</small><p><button class="btn alt" id="back">Volver</button></p></div>`;
+const hist=ots.filter(x=>x.a===a.id&&x.st==="Cerrada").slice(-5).reverse();
+return `<div class="h">${ic("tool",24)}${o.id} · ${a.nom}</div>${det(o)}<div class="cd"><b>Ficha del activo</b><div>${a.id} · ${a.zona} · Criticidad ${a.crit}</div><div>Costo acumulado de repuestos: ${fmt(a.costo)}</div><p><button class="btn alt" id="man">${ic("file")}Ver manual PDF</button></p><b>Últimas OTs</b>${hist.length?hist.map(h=>`<div><small>${h.id} · ${esc(h.s)} · ${h.det} h · ${h.causa}</small></div>`).join(""):"<div><small>Sin historial.</small></div>"}</div>
+<div class="cd"><b>Repuestos usados</b><div class="row"><select id="rp" aria-label="Repuesto">${opts(Object.keys(stock))}</select><input id="rq" type="number" min="1" value="1" aria-label="Cantidad"><button class="btn" id="add">Agregar</button></div>${o.tmp.map(r=>`<div>${r[0]} × ${r[1]}</div>`).join("")}</div>
+<div class="cd"><b>Cierre de OT</b><label for="ca">Causa raíz</label><select id="ca"><option value="">Selecciona…</option>${opts(causas)}</select><label for="dt">Tiempo de detención (horas)</label><input id="dt" type="number" step="0.5" min="0" placeholder="Ej: 2.5">
+<label for="f1">Foto antes</label><input id="f1" type="file" accept="image/*" capture="environment"><label for="f2">Foto después</label><input id="f2" type="file" accept="image/*" capture="environment">
+<label>Firma de conforme (encargado de producción)</label><canvas id="sg"></canvas><p><button class="btn alt" id="cl">Borrar firma</button></p><p class="er" id="ce" role="alert"></p><div class="chips"><button class="btn" id="cerr">${ic("check")}Cerrar OT</button><button class="btn alt" id="back">Volver</button></div></div>`}
+function vGer(){const c=ots.filter(o=>o.st==="Cerrada"&&o.det),H=720,hrs=c.reduce((s,o)=>s+o.det,0),mttr=hrs/(c.length||1),mtbf=H/(c.length||1),cost=assets.reduce((s,a)=>s+a.costo,0),disp=100*(1-hrs/(H*assets.length)),max=Math.max(1,...assets.map(a=>a.costo));
+return `<div class="h">${ic("chart",24)}Indicadores (últimos 30 días)</div><div class="kpis"><div class="kpi"><span>${ic("clock",16)}MTTR</span><strong>${mttr.toFixed(1)} h</strong></div><div class="kpi"><span>${ic("tool",16)}MTBF planta</span><strong>${mtbf.toFixed(0)} h</strong></div><div class="kpi"><span>${ic("box",16)}Costo en repuestos</span><strong>${fmt(cost)}</strong></div><div class="kpi"><span>${ic("check",16)}Disponibilidad</span><strong>${disp.toFixed(2)}%</strong></div></div>
+<div class="g2"><div class="cd"><b>Costo por activo</b>${assets.map(a=>`<div style="margin-top:10px">${a.nom} · ${fmt(a.costo)}<div class="trk"><div class="bar" style="width:${a.costo/max*100}%"></div></div></div>`).join("")}</div>
+<div class="cd wrap"><b>Fallas por activo</b><table><tr><th>Activo</th><th>Fallas</th><th>Horas detenido</th></tr>${assets.map(a=>{const f=c.filter(o=>o.a===a.id);return `<tr><td>${a.nom}</td><td>${f.length}</td><td>${f.reduce((s,o)=>s+o.det,0)}</td></tr>`}).join("")}</table></div></div>
+<p><button class="btn" id="exp">${ic("dl")}Exportar a Excel (CSV)</button></p>`}
+function login(u){me=u;cur=null;sel=null;fl="mias";render();toast("Bienvenido, "+u.n)}
+function render(){hd();$("#app").innerHTML=me?({Gerencia:vGer,Supervisor:vSup,Técnico:vTec,Producción:vProd})[me.r]():vLogin();bind()}
+function bind(){
+if(g("lf")){g("lf").onsubmit=e=>{e.preventDefault();const em=g("lu").value.trim().toLowerCase(),pw=g("lp").value,er=g("le");
+if(!em||!pw){er.textContent="Ingresa tu correo y tu contraseña.";return}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent="El correo no tiene un formato válido.";return}
+const u=USERS.find(x=>x.e===em||x.al===em);if(!u||pw!==PW){er.textContent="Correo o contraseña incorrectos.";return}login(u)};
+document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const u=USERS[+b.dataset.q];g("lu").value=u.e;g("lp").value=PW;login(u)})}
+if(g("ps"))g("ps").onchange=()=>{const o=g("ps").value==="Otros";g("pw").hidden=!o;g("pq").textContent=o?"(obligatoria)":"(opcional)"};
+if(g("env"))g("env").onclick=()=>{const v=g("ps").value,o=g("po").value.trim(),d=g("pd").value.trim();if(v==="Otros"&&(!o||!d)){g("pe").textContent="Con “Otros” debes indicar el síntoma específico y la descripción detallada.";return}sol.push({id:"S-"+sn++,a:g("pa").value,s:v==="Otros"?"Otros: "+o:v,d,ok:0,by:me.tag});toast("Alerta enviada al supervisor");render()};
+document.querySelectorAll("[data-pr]").forEach(s=>s.onchange=()=>pri[s.dataset.pr]=s.value);
+document.querySelectorAll("[data-c]").forEach(i=>i.onchange=()=>{const[id,t]=i.dataset.c.split("|");let c=crew[id]=crew[id]||[];if(i.checked){if(c.length<5)c.push(t)}else crew[id]=c.filter(x=>x!==t);render()});
+document.querySelectorAll("[data-cr]").forEach(b=>b.onclick=()=>{const s=sol.find(x=>x.id===b.dataset.cr),p=pri[s.id],o={id:"OT-"+n++,a:s.a,s:s.s,d:s.d,pr:p,st:"Asignada",tecs:[...crew[s.id]],det:0,rep:[]};ots.push(o);s.ok=o.id;delete crew[s.id];toast(p==="Crítica"?"OT crítica: notificación push enviada a la cuadrilla (<5 s)":"OT creada y asignada a "+o.tecs.length+" técnico(s)");render()});
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{fl=b.dataset.f;render()});
+document.querySelectorAll("[data-op]").forEach(b=>b.onclick=()=>{cur=ots.find(x=>x.id===b.dataset.op);cur.tmp=cur.tmp||[];sel=null;render()});
+if(g("back"))g("back").onclick=()=>{cur=null;sel=null;render()};
+if(g("esc"))g("esc").onclick=()=>{const a=assets.find(x=>x.id===g("qr").value.trim().toUpperCase());if(!a){g("qe").textContent="Código no encontrado. Revisa el número impreso en la placa.";return}sel=a;cur.st="En ejecución";render()};
+if(g("man"))g("man").onclick=()=>toast("Manual PDF de "+sel.id+" abierto desde caché local");
+if(g("add"))g("add").onclick=()=>{const k=g("rp").value,q=+g("rq").value;if(q<1)return;if(stock[k].q<q){toast("Stock insuficiente: quedan "+stock[k].q);return}stock[k].q-=q;sel.costo+=stock[k].p*q;cur.tmp.push([k,q]);toast("Descontado de bodega: "+k+" × "+q);render()};
+const cv=g("sg");
+if(cv){let signed=false,d=false;cv.width=cv.clientWidth;cv.height=120;const x=cv.getContext("2d");x.lineWidth=2;x.strokeStyle=getComputedStyle(document.body).color;const p=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.onpointerdown=e=>{d=true;x.beginPath();x.moveTo(...p(e))};cv.onpointermove=e=>{if(d){x.lineTo(...p(e));x.stroke();signed=true}};cv.onpointerup=()=>d=false;
+g("cl").onclick=()=>{x.clearRect(0,0,cv.width,cv.height);signed=false};
+g("cerr").onclick=()=>{const m=[];if(!g("ca").value)m.push("causa raíz");if(!g("dt").value)m.push("tiempo de detención");if(!g("f1").files.length)m.push("foto antes");if(!g("f2").files.length)m.push("foto después");if(!signed)m.push("firma");
+if(m.length){g("ce").textContent="Falta: "+m.join(", ")+".";return}
+const o=cur,ca=g("ca").value,dt=+g("dt").value,fin=()=>{o.causa=ca;o.det=dt;o.rep=o.tmp;o.st="Cerrada"};
+if(offline){queue.push(fin);o.st="En ejecución";toast("Guardado en SQLite local cifrado. Se enviará al volver la red")}else{fin();toast("OT cerrada y sincronizada")}cur=null;sel=null;render()}}
+if(g("exp"))g("exp").onclick=()=>{const rows=[["OT","Activo","Síntoma","Prioridad","Técnicos","Detención h","Causa"],...ots.filter(o=>o.st==="Cerrada").map(o=>[o.id,o.a,o.s,o.pr,o.tecs.join(" + "),o.det,o.causa])];const u=URL.createObjectURL(new Blob(["\uFEFF"+rows.map(r=>r.join(";")).join("\n")],{type:"text/csv"}));toast("Reporte generado ("+(rows.length-1)+" OTs)");try{const l=document.createElement("a");l.href=u;l.download="sgami.csv";l.click()}catch(e){}}}
+render();
+</script></body></html>
